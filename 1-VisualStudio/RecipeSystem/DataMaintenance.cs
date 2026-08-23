@@ -30,10 +30,10 @@ namespace RecipeSystem
                 idcol = "MeasurementTypeId";
                 sproc = "MeasurementDelete";
             }
-            if (tablename == "Courses")
+            if (tablename == "Course")
             {
                 idcol = "CourseId";
-                sproc = "CoursesDelete";
+                sproc = "CourseDelete";
             }
 
             int id = (int)dt.Rows[rowindex][idcol];

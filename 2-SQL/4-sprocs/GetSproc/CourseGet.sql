@@ -1,4 +1,4 @@
-create or alter procedure CourseGet(
+create or alter procedure dbo.CourseGet(
     @CourseId int = 0,
     @All bit = 0,
     @Message varchar(100) = '' output
@@ -18,6 +18,8 @@ begin
 end 
 go 
 
-exec CourseGet
+exec dbo.CourseGet @All = 1
+go
 
-select * from Course
+select * from dbo.Course
+go

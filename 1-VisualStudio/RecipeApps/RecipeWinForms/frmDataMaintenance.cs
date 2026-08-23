@@ -46,7 +46,7 @@ namespace RecipeWinForm
             {
                 msg = "Are you sure you want to delete this measurement type from all ingredients?";
             }
-            else if (tablename == "Courses")
+            else if (tablename == "Course")
             {
                 msg = "Are you sure you want to delete this course and all related meal course records?";
             }
@@ -118,7 +118,7 @@ namespace RecipeWinForm
         {
             if (rdoCourses.Checked)
             {
-                LoadGrid("Courses");
+                LoadGrid("Course");
             }
         }
 
