@@ -82,12 +82,22 @@ namespace RecipeWinForm
             else
             {
                 txt = txtArchived;
-                statusname = "archived";                
+                statusname = "archived";
             }
-            if(DateTime.TryParse(txt.Text, out DateTime statusdate) == false)
+
+            if (DateTime.TryParse(txt.Text, out DateTime statusdate) == false)
             {
-                throw new Exception("Please enter a valid " + statusname + " date. Use mm/d/yyyy or mm-dd-yyyy.");
+                throw new Exception(
+                    "Please enter a valid " + statusname +
+                    " date. Use mm/d/yyyy or mm-dd-yyyy.");
             }
+
+            if (statusdate.Date > DateTime.Today)
+            {
+                throw new Exception(
+                    "The " + statusname + " date cannot be in the future.");
+            }
+
             return statusdate;
         }
         public void ShowForm(int recipeidval)
@@ -134,6 +144,7 @@ namespace RecipeWinForm
                 dtrecipe = RecipeClass.Load(RecipeId);
                 bindsource.DataSource = dtrecipe;
 
+                SetRecipeInfo();
                 SetButtonsEnabled();
             }
             catch (Exception ex)

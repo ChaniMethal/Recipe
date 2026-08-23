@@ -4,18 +4,26 @@ create or alter procedure dbo.RecipeDelete
 as 
 begin
     declare @return int = 0
-    if exists( select * from Recipe r
-    where r.RecipeId = @RecipeId
-    and not (
-        Datediff(day, r.DateArchived, GETDATE()) > 30 
-        or r.RecipeStatus = 'draft'
+    if exists (
+        select *
+        from Recipe r
+        where r.RecipeId = @RecipeId
+        and (
+            r.RecipeStatus = 'published'
+            or (
+                r.RecipeStatus = 'archived'
+                and (
+                    r.DateArchived is null
+                    or DATEDIFF(day, r.DateArchived, GETDATE()) <= 30
+                )
+            )
+        )
     )
-)
-begin 
-    select @return = 1, 
-           @Message = 'Cannot delete Recipe unless it is drafted or archived for more than 30 days.'
-    goto finished
-end
+    begin 
+        select @return = 1, 
+               @Message = 'Cannot delete Recipe unless it is drafted or archived for more than 30 days.'
+        goto finished
+    end
 
     begin try 
         begin tran;
