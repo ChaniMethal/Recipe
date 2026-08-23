@@ -17,9 +17,3 @@ begin
     return @return
 end 
 go 
-
-exec dbo.CourseGet @All = 1
-go
-
-select * from dbo.Course
-go
