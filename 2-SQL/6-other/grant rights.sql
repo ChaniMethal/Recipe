@@ -15,7 +15,7 @@ grant execute on RecipeDelete to approle
 grant execute on RecipeUpdate to approle
 grant execute on CookBookDelete to approle
 grant execute on CookBookRecipeDelete to approle
-grant execute on CoursesDelete to approle
+grant execute on CourseDelete to approle
 grant execute on CuisineDelete to approle
 grant execute on IngredientDelete to approle
 grant execute on MeasurementDelete to approle

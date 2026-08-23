@@ -79,7 +79,7 @@ create table dbo.IngredientDesc(
     MeasurementQuantity decimal(6,2) null constraint ck_IngredientDesc_MeasurementQuantity_is_positive check(MeasurementQuantity > 0),
     MeasurementTypeId int null constraint f_IngredientDesc_MeasurementType foreign key references MeasurementType(MeasurementTypeId),
     constraint u_IngredientId_RecipeId unique (IngredientId, RecipeId),
-    constraint u_RecipeId_IngredientSequence unique (RecipeId,IngredientSequence)
+    constraint u_RecipeId_IngredientSequence_must_be_unique unique (RecipeId,IngredientSequence)
 )
 go
 create table dbo.PrepSteps(
@@ -87,9 +87,9 @@ create table dbo.PrepSteps(
     RecipeId int not null constraint f_Recipe_PrepSteps foreign key references Recipe(RecipeId),
     StepSequence int not null constraint ck_PrepSteps_StepSequence_greater_then_zero check(StepSequence > 0),
     StepDesc varchar(500) not null 
-        constraint ck_PrepSteps_StepDesc_not_blank check(StepDesc <>'')
-        constraint u_RecipeId_StepDesc unique(RecipeId, StepDesc)
-        constraint u_RecipeId_StepSequence unique (RecipeId, StepSequence)
+        constraint ck_PrepSteps_StepDesc_not_blank check(StepDesc <>''),
+        constraint u_RecipeId_StepDesc unique(RecipeId, StepDesc),
+        constraint u_RecipeId_StepSequence_must_be_unique unique (RecipeId, StepSequence)
 
 )
 go
