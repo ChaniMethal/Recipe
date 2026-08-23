@@ -1,4 +1,4 @@
-create or alter procedure CoursesGet(
+create or alter procedure CourseGet(
     @CourseId int = 0,
     @All bit = 0,
     @Message varchar(100) = '' output
@@ -18,6 +18,6 @@ begin
 end 
 go 
 
-exec CoursesGet
+exec CourseGet
 
 select * from Course
