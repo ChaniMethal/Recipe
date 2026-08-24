@@ -17,6 +17,7 @@ begin
     where id.IngredientDescId = @IngredientDescId
     or id.RecipeId = @RecipeId
     or @All = 1
+    order by id.IngredientSequence
 
     return @return
 end 
