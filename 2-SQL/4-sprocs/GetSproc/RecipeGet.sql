@@ -8,7 +8,7 @@ begin
     if @RecipeId > 0
         or (@All = 0 and @RecipeName = '')
     begin
-        select r.RecipeId, r.RecipeName, r.CuisineId, c.CuisineName, r.UserId, u.UserName, r.Calories, r.DateCreated, r.DatePublished, r.DateArchived, r.RecipeStatus, RecipeDesc = dbo.RecipeDesc(r.RecipeId)
+        select r.RecipeId, r.RecipeName, r.RecipePicture, r.CuisineId, c.CuisineName, r.UserId, u.UserName, r.Calories, r.DateCreated, r.DatePublished, r.DateArchived, r.RecipeStatus, RecipeDesc = dbo.RecipeDesc(r.RecipeId)
         from Recipe r
         join Cuisine c
             on c.CuisineId = r.CuisineId
@@ -18,7 +18,7 @@ begin
     end
     else
     begin
-        select  r.RecipeId, r.RecipeName, r.RecipeStatus, u.UserName, r.Calories, IngredientCount = count(id.IngredientId)
+        select  r.RecipeId, r.RecipeName, r.RecipePicture, r.RecipeStatus, u.UserName, r.Calories, IngredientCount = count(id.IngredientId)
         from Recipe r
         join Users u
             on u.UserId = r.UserId
@@ -29,7 +29,7 @@ begin
                 @RecipeName <> ''
                 and r.RecipeName like '%' + @RecipeName + '%'
            )
-        group by r.RecipeId, r.RecipeName, r.RecipeStatus, u.UserName, r.Calories
+        group by r.RecipeId, r.RecipeName, r.RecipePicture, r.RecipeStatus, u.UserName, r.Calories
         order by
             case r.RecipeStatus
                 when 'Published' then 1
@@ -41,3 +41,5 @@ begin
     end
 end
 go
+
+exec dbo.RecipeGet @RecipeName = 'Potatoes';

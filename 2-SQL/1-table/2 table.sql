@@ -50,7 +50,7 @@ create table dbo.Recipe(
             When DatePublished is not null then 'published'
         else 'draft'
         end,
-    RecipePicture as concat('Recipe_', REPLACE(RecipeName, ' ', '_'), '.jpg') persisted,
+    RecipePicture as lower(concat('Recipe_', REPLACE(RecipeName, ' ', '_'), '.png')) persisted,
     constraint ck_Recipe_Date_Published_must_be_after_Date_Created check(DatePublished > DateCreated),
     constraint ck_Recipe_Date_Archived_must_be_after_Date_Created check(DateArchived > DateCreated),
     constraint ck_Recipe_Date_Archived_must_be_after_Date_Published check(DateArchived > DatePublished)
