@@ -64,8 +64,8 @@ namespace RecipeTest
             r["CuisineId"] = cuisineid;
             r["DateCreated"] = datecreated;
             r["Calories"] = calories;
-
-            Recipe.Save(dt);
+            bizRecipe rec = new();
+            rec.Save(dt);
 
             int newid = GetFirstColumnFirstRowValue("select top 1 recipeid from recipe where recipename = '" + recipename + "' order by recipeid desc");
 
@@ -257,7 +257,8 @@ namespace RecipeTest
             TestContext.Out.WriteLine("existing non-deletable recipe, with id = " + recipeid + " " + recipedesc);
             TestContext.Out.WriteLine("ensure that app cannot delete recipe " + recipeid);
 
-            Exception ex = Assert.Throws<Exception>(() => Recipe.Delete(dt));
+            bizRecipe recipe = new();
+            Exception ex = Assert.Throws<Exception>(() => recipe.Delete(dt));
 
             TestContext.Out.WriteLine(ex.Message);
 
@@ -275,7 +276,8 @@ namespace RecipeTest
             Assume.That(recipeid > 0, "No presidents in DB, can't run test");
             TestContext.Out.WriteLine("existing president with id = " + recipeid);
             TestContext.Out.WriteLine("ensure that app loads president " + recipeid);
-            DataTable dt = Recipe.Load(recipeid);
+            bizRecipe rec = new();
+            DataTable dt = rec.Load(recipeid);
             int loadedid = (int)dt.Rows[0]["recipeid"];
             ClassicAssert.IsTrue(loadedid == recipeid, loadedid + " <> " + recipeid);
             TestContext.Out.WriteLine("Loaded president (" + loadedid + ")");
