@@ -27,7 +27,8 @@ begin
             CuisineId = @CuisineId,
             UserId = @UserId,
             RecipeName = @RecipeName,
-            Calories = @Calories
+            Calories = @Calories,
+            DateCreated = @DateCreated
         where RecipeId = @RecipeId
     end
 
