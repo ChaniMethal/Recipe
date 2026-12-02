@@ -326,17 +326,62 @@ namespace RecipeTest
         }
 
         [Test]
-        public void GetListOfRecipes()
+        [TestCase(false)]
+        [TestCase(true)]
+        public void GetListOfRecipes(bool includeblank)
         {
             int recipecount = GetFirstColumnFirstRowValue("select total = count(*) from recipe");
+            if(includeblank == true) { recipecount = recipecount + 1; }
             Assume.That(recipecount > 0, "No recipe in DB, can't test");
             TestContext.Out.WriteLine("Num of recipes in DB = " + recipecount);
             TestContext.Out.WriteLine("Ensure that num of rows return by app matches " + recipecount);
 
-            DataTable dt = Recipe.GetRecipeList();
+            bizRecipe r = new();
+            var lst = r.GetList(includeblank);
 
-            ClassicAssert.IsTrue(dt.Rows.Count == recipecount, "num rows returned by app (" + dt.Rows.Count + ") <> ");
-            TestContext.Out.WriteLine("Number of rows in Recipes return by app = " + dt.Rows.Count);
+            ClassicAssert.IsTrue(lst.Count == recipecount, "num rows returned by app (" + lst.Count + ") <> ");
+            TestContext.Out.WriteLine("Number of rows in Recipes return by app = " + lst.Count);
+        }
+        [Test]
+        [TestCase(false)]
+        [TestCase(true)]
+        public void GetListOfIngredients(bool includeblank)
+        {
+            int ingredientcount = GetFirstColumnFirstRowValue("select total = count(*) from Ingredient");
+            if (includeblank == true) { ingredientcount = ingredientcount + 1; }
+            Assume.That(ingredientcount > 0, "No ingredient in DB, can't test");
+            TestContext.Out.WriteLine("Num of ingredients in DB = " + ingredientcount);
+            TestContext.Out.WriteLine("Ensure that num of rows return by app matches " + ingredientcount);
+
+            bizIngredient i = new();
+            var lst = i.GetList(includeblank);
+
+            ClassicAssert.IsTrue(lst.Count == ingredientcount, "num rows returned by app (" + lst.Count + ") <> ");
+            TestContext.Out.WriteLine("Number of rows in Ingredients return by app = " + lst.Count);
+        }
+        [Test]
+        public void SearchRecipe()
+        {
+            string recipename = "r";
+            int recipecount = GetFirstColumnFirstRowValue($"select total = count(*) from recipe where recipename like '%{recipename}%'");
+            TestContext.WriteLine("Num of search results in DB = " + recipecount);
+            TestContext.WriteLine("Ensure that num of rows return by app matches " + recipecount);
+            bizRecipe r = new();
+            List<bizRecipe> lst = r.Search(recipename);
+            ClassicAssert.IsTrue(lst.Count == recipecount, "num rows returned by search (" + lst.Count + ") <> " + recipecount);
+            TestContext.WriteLine("Number of rows in search results return by app = " + lst.Count);
+        }
+        [Test]
+        public void SearchIngredient()
+        {
+            string ingredientname = "i";
+            int ingredientcount = GetFirstColumnFirstRowValue($"select total = count(*) from ingredient where ingredientname like '%{ingredientname}%'");
+            TestContext.WriteLine("Num of search results in DB = " + ingredientcount);
+            TestContext.WriteLine("Ensure that num of rows return by app matches " + ingredientcount);
+            bizIngredient i = new();
+            List<bizIngredient> lst = i.Search(ingredientname);
+            ClassicAssert.IsTrue(lst.Count == ingredientcount, "num rows returned by search (" + lst.Count + ") <> " + ingredientcount);
+            TestContext.WriteLine("Number of rows in search results return by app = " + lst.Count);
         }
         private int GetExistingRecipeId()
         {
