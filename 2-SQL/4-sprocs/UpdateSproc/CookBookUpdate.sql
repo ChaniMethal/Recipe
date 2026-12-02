@@ -11,20 +11,6 @@ as
 begin 
     declare @return int = 0
 
-    if @CookBookName is null or LTRIM(RTRIM(@CookBookName)) = ''
-    begin
-    select @return = 1,
-           @Message = 'Cookbook name cannot be blank.'
-    goto finished
-    end
-
-    if @UserId = 0
-    begin
-        select @return = 1,
-               @Message = 'User cannot be blank.'
-        goto finished
-    end
-
     select @CookBookId = nullif(@CookBookId, 0)
 
     if @CookBookId is null 

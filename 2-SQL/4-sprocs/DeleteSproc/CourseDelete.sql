@@ -1,4 +1,4 @@
-create or alter procedure dbo.CourseDelete(
+create or alter procedure dbo.CoursesDelete(
     @CourseId int,
     @Message varchar(500) = '' output
 )
